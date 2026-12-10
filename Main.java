@@ -1,37 +1,26 @@
-import java.util.PriorityQueue;
-
-class Patient implements Comparable<Patient> {
-    int id;
-    String name;
-    int priority;
-
-    Patient(int id, String name, int priority) {
-        this.id = id;
-        this.name = name;
-        this.priority = priority;
-    }
-
-    public int compareTo(Patient p) {
-        return this.priority - p.priority;
-    }
-}
 
 public class Main {
     public static void main(String[] args) {
 
-        PriorityQueue<Patient> pq = new PriorityQueue<>();
+        int[] a = {1, 2, 3, 4, 5};
 
-        pq.add(new Patient(101, "Ravi", 2));
-        pq.add(new Patient(102, "Anu", 1));
-        pq.add(new Patient(103, "Kiran", 3));
+        int total = 0;
 
-        Patient next = pq.peek();
-        System.out.println("Next Patient: " + next.name);
+        for (int i = 0; i < a.length; i++) {
+            total = total + a[i];
+        }
 
-        Patient treated = pq.poll();
-        System.out.println("Treated: " + treated.name);
+        int leftSum = 0;
 
-        next = pq.peek();
-        System.out.println("Next Patient: " + next.name);
+        for (int i = 0; i < a.length; i++) {
+
+            int rightSum = total - leftSum - a[i];
+
+            System.out.println("Index " + i +
+                    ": Left = " + leftSum +
+                    ", Right = " + rightSum);
+
+            leftSum = leftSum + a[i];
+        }
     }
 }
