@@ -1,26 +1,31 @@
 
+import java.util.*;
+
 public class Main {
     public static void main(String[] args) {
 
-        int[] a = {1, 2, 3, 4, 5};
+        int[] arr = {1, 2, 3, 4, 5};
 
-        int total = 0;
+        for (int i = 0; i < arr.length - 1; i++) {
 
-        for (int i = 0; i < a.length; i++) {
-            total = total + a[i];
+            if (i % 2 == 0) {
+
+                if (arr[i] < arr[i + 1]) {
+                    int temp = arr[i];
+                    arr[i] = arr[i + 1];
+                    arr[i + 1] = temp;
+                }
+
+            } else {
+
+                if (arr[i] > arr[i + 1]) {
+                    int temp = arr[i];
+                    arr[i] = arr[i + 1];
+                    arr[i + 1] = temp;
+                }
+            }
         }
 
-        int leftSum = 0;
-
-        for (int i = 0; i < a.length; i++) {
-
-            int rightSum = total - leftSum - a[i];
-
-            System.out.println("Index " + i +
-                    ": Left = " + leftSum +
-                    ", Right = " + rightSum);
-
-            leftSum = leftSum + a[i];
-        }
+        System.out.println(Arrays.toString(arr));
     }
 }
