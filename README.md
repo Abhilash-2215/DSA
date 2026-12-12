@@ -1,1 +1,1 @@
-this Repository is all about my dialy practices and learni
+this Repository is all about my dialy practices and learning
